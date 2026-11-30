@@ -50,10 +50,14 @@ q=96: real and fake JPEG-compressed at test time. Aligned: only non-JPEG fakes r
 
 | Model | Prep | Seeds | Held-out AUC clean | Held-out AUC aligned | AUC all-8 clean | AUC all-8 q=96 | AUC all-8 aligned | Fake acc % clean | Fake acc % q=96 | Fake acc % aligned |
 |---|---|---|---|---|---|---|---|---|---|---|
-| ResNet-50 | raw-resize | 1 | 0.707 | 0.722 | 0.744 | 0.734 | 0.756 | 41.9 | 42.5 | 42.5 |
-| ResNet-50 | raw-crop | 1 | 0.855 | 0.867 | 0.873 | 0.827 | 0.883 | 52.9 | 50.9 | 50.9 |
-| ResNet-50 | jpeg-resize | 1 | 0.704 | 0.749 | 0.741 | 0.741 | 0.780 | 41.3 | 43.3 | 43.3 |
+| ResNet-50 | raw-resize | 3 | 0.733 ± 0.022 | 0.750 ± 0.025 | 0.766 ± 0.020 | 0.759 ± 0.021 | 0.781 ± 0.021 | 43.1 ± 1.5 | 43.8 ± 1.7 | 43.8 ± 1.7 |
+| ResNet-50 | raw-crop | 3 | 0.856 ± 0.008 | 0.865 ± 0.007 | 0.874 ± 0.007 | 0.830 ± 0.005 | 0.882 ± 0.006 | 51.2 ± 1.6 | 49.1 ± 1.8 | 49.1 ± 1.8 |
+| ResNet-50 | jpeg-resize | 3 | 0.720 ± 0.015 | 0.764 ± 0.014 | 0.754 ± 0.013 | 0.754 ± 0.012 | 0.794 ± 0.012 | 41.5 ± 0.8 | 43.5 ± 0.9 | 43.5 ± 0.9 |
 | ResNet-50 | jpeg-crop | 3 | 0.791 ± 0.031 | 0.898 ± 0.031 | 0.817 ± 0.027 | 0.805 ± 0.023 | 0.911 ± 0.027 | 40.5 ± 2.8 | 49.7 ± 3.3 | 49.7 ± 3.3 |
+| DeiT-S | raw-resize | 3 | 0.749 ± 0.011 | 0.735 ± 0.011 | 0.780 ± 0.010 | 0.760 ± 0.011 | 0.768 ± 0.009 | 42.9 ± 1.6 | 42.2 ± 1.4 | 42.2 ± 1.4 |
+| DeiT-S | raw-crop | 3 | 0.896 ± 0.016 | 0.855 ± 0.017 | 0.909 ± 0.014 | 0.821 ± 0.019 | 0.873 ± 0.015 | 52.3 ± 2.9 | 49.1 ± 3.4 | 49.1 ± 3.4 |
+| DeiT-S | jpeg-resize | 3 | 0.737 ± 0.021 | 0.751 ± 0.020 | 0.769 ± 0.018 | 0.762 ± 0.020 | 0.782 ± 0.017 | 42.3 ± 0.6 | 43.9 ± 0.4 | 43.9 ± 0.4 |
+| DeiT-S | jpeg-crop | 3 | 0.845 ± 0.006 | 0.909 ± 0.002 | 0.864 ± 0.005 | 0.844 ± 0.007 | 0.920 ± 0.001 | 44.9 ± 2.4 | 56.2 ± 3.2 | 56.2 ± 3.2 |
 
 Runs:
 
@@ -61,11 +65,26 @@ Runs:
 - `A_resnet18_in1k_jpeg-crop_lr3e-4_s1`
 - `A_resnet18_in1k_jpeg-crop_lr3e-4_s2`
 - `A_resnet50_in1k_raw-resize_lr1e-4_s0`
+- `A_resnet50_in1k_raw-resize_lr1e-4_s1`
+- `A_resnet50_in1k_raw-resize_lr1e-4_s2`
 - `A_resnet50_in1k_raw-crop_lr1e-4_s0`
+- `A_resnet50_in1k_raw-crop_lr1e-4_s1`
+- `A_resnet50_in1k_raw-crop_lr1e-4_s2`
 - `A_resnet50_in1k_jpeg-resize_lr1e-4_s0`
+- `A_resnet50_in1k_jpeg-resize_lr1e-4_s1`
+- `A_resnet50_in1k_jpeg-resize_lr1e-4_s2`
 - `A_resnet50_in1k_jpeg-crop_lr1e-4_s0`
 - `A_resnet50_in1k_jpeg-crop_lr1e-4_s1`
 - `A_resnet50_in1k_jpeg-crop_lr1e-4_s2`
+- `A_deit-s_in1k_raw-resize_lr3e-5_s0`
+- `A_deit-s_in1k_raw-resize_lr3e-5_s1`
+- `A_deit-s_in1k_raw-resize_lr3e-5_s2`
+- `A_deit-s_in1k_raw-crop_lr3e-5_s0`
+- `A_deit-s_in1k_raw-crop_lr3e-5_s1`
+- `A_deit-s_in1k_raw-crop_lr3e-5_s2`
+- `A_deit-s_in1k_jpeg-resize_lr3e-5_s0`
+- `A_deit-s_in1k_jpeg-resize_lr3e-5_s1`
+- `A_deit-s_in1k_jpeg-resize_lr3e-5_s2`
 - `A_deit-s_in1k_jpeg-crop_lr3e-5_s0`
 - `A_deit-s_in1k_jpeg-crop_lr3e-5_s1`
 - `A_deit-s_in1k_jpeg-crop_lr3e-5_s2`
