@@ -62,7 +62,8 @@ Clean test AUC (mean ± std over 3 seeds; CLIP is 1 deterministic run):
   - On GLIDE images that only DeiT-S gets right, ResNet-50's map is nearly empty.
   - On BigGAN, ResNet-50's map is empty and DeiT-S's has only a few small spots.
   - See [`results/gradcam.md`](results/gradcam.md).
-- **Preprocessing ablation (ResNet-50, seed 0 for the three non-default variants):**
+- **Preprocessing ablation (ResNet-50; the numbers below are from seed 0 of the three non-default variants
+  and will be replaced by mean ± std once Table 3 is regenerated with seeds 1–2):**
   - Resizing the whole image to 224 hurts a lot compared with cropping (held-out AUC 0.70–0.71 vs.
     0.79–0.86).
   - On the clean test, `raw-crop` (no JPEG alignment) looks best. On the format-matched (aligned) test, where
@@ -85,7 +86,7 @@ Clean test AUC (mean ± std over 3 seeds; CLIP is 1 deterministic run):
 | 3a | Keerat | `eval.py --save-preds`: per-image logits for every test condition | `<run>/preds/<condition>/<generator>.npz` |
 | 3b | Keerat | `scripts/bootstrap_ci.py`: paired bootstrap CI for the H1 gap | `results/h1_ci.md` |
 | 4 | Nhi | `eval.py --aligned-test`: format-matched test (non-JPEG fakes re-encoded at q96) | `aligned_test` block in `metrics.json` |
-| 5 | Ahmed M / Ahmed H | Preprocessing-ablation runs (`raw-resize`, `raw-crop`, `jpeg-resize`) for ResNet-50 at LR 1e-4 | `runs_final/A_resnet50_in1k_{raw-resize,raw-crop,jpeg-resize}_lr1e-4_s0/` |
+| 5 | Ahmed M / Ahmed H | Preprocessing-ablation runs (`raw-resize`, `raw-crop`, `jpeg-resize`) for ResNet-50 at LR 1e-4 (seeds 0–2) and DeiT-S at LR 3e-5 (seeds 1–2) | `runs_final/A_resnet50_in1k_{raw-resize,raw-crop,jpeg-resize}_lr1e-4_s{0,1,2}/`, `runs_final/A_deit-s_in1k_{raw-resize,raw-crop,jpeg-resize}_lr3e-5_s{1,2}/` |
 | 6 | Keerat (took over from Ahmed A) | CLIP ViT-L/14 linear probe: frozen features, logistic regression, same evaluation as every run | `runs_final/A_clip-l14-probe_jpeg-crop_s0/`, `results/clip_probe.md` |
 | 7a | Nhi | Mean FFT spectra of noise residuals, real vs. fake, per generator | `results/figures/fft_spectra*.png` |
 | 7b | Keerat (took over from Ahmed A) | Grad-CAM maps for ResNet-50 and DeiT-S on chosen test images | `results/figures/gradcam.png`, `results/gradcam.md` |
@@ -139,9 +140,10 @@ Clean test AUC (mean ± std over 3 seeds; CLIP is 1 deterministic run):
   - Results go to `metrics["aligned_test"]` (same fields as `test`; `test` is not overwritten).
   - Per-image preds go to `preds/aligned/`.
 - **Coverage:**
-  - Done for the ResNet-50 `jpeg-crop` runs (3 seeds), the three ResNet-50 ablation variants, and the
-    CLIP probe.
-  - Not yet run for DeiT-S or ResNet-18, so those cells are empty in the tables.
+  - Done for the ResNet-50 `jpeg-crop` runs (3 seeds), the three ResNet-50 ablation variants (seeds 0–2),
+    the three DeiT-S ablation variants (seeds 1–2), and the CLIP probe.
+  - Not yet run for the DeiT-S `jpeg-crop` runs, the DeiT-S seed-0 ablation variants (in `runs/`), or
+    ResNet-18, so those cells are empty in the tables.
   - There is no separate `results/aligned_test.md`. The clean vs. aligned columns are in Table 3 of
     `results/final_tables.md`.
 - **Caveat for the report:** the aligned test matches the `jpeg-*` training distribution, so it slightly
@@ -149,7 +151,8 @@ Clean test AUC (mean ± std over 3 seeds; CLIP is 1 deterministic run):
 
 ### Task 5: preprocessing-ablation runs
 
-- **Variants:** the three non-default preprocessing variants, each trained at ResNet-50's final LR (1e-4).
+- **Variants:** the three non-default preprocessing variants, each trained at the model's final LR
+  (ResNet-50 1e-4, DeiT-S 3e-5).
   - `raw-resize`: no JPEG alignment, resize to 224
   - `raw-crop`: no JPEG alignment, crop
   - `jpeg-resize`: JPEG alignment, resize
@@ -157,10 +160,16 @@ Clean test AUC (mean ± std over 3 seeds; CLIP is 1 deterministic run):
   `--save-preds`.
 - **Scripts:** `scripts/pace/eval.sbatch` runs evals like these as a SLURM array over run folders.
 - **Coverage:**
-  - Only seed 0 for ResNet-50 exists: `runs_final/A_resnet50_in1k_{raw-resize,raw-crop,jpeg-resize}_lr1e-4_s0/`.
-  - The `jpeg-crop` row of Table 3 reuses the 3 Task 1 seeds.
-  - The plan's seeds 1–2 and the DeiT-S variants were not run, so the ablation rows are single-seed.
-- **Caveat:** the variants reuse the `jpeg-crop` LR instead of their own sweep.
+  - ResNet-50: seeds 0–2 in `runs_final/A_resnet50_in1k_{raw-resize,raw-crop,jpeg-resize}_lr1e-4_s{0,1,2}/`
+    (trained on PACE).
+  - DeiT-S: seeds 1–2 in `runs_final/A_deit-s_in1k_{raw-resize,raw-crop,jpeg-resize}_lr3e-5_s{1,2}/`
+    (trained on PACE). Seed 0 is the midterm run in `runs/A_deit-s_in1k_*_lr3e-5_s0/` (Apple MPS).
+  - The `jpeg-crop` row of Table 3 reuses the 3 Task 1 seeds for each model.
+  - **Open gap:** the DeiT-S `jpeg-crop` runs and the DeiT-S seed-0 variants have no `aligned_test` (see
+    Task 4). `scripts/aggregate_seeds.py` reads `aligned_test` for every run in a Table 3 group, so the
+    DeiT-S rows need those evals (and the seed-0 runs copied into `runs_final/`) before Table 3 can include
+    them. Their checkpoints are not on PACE.
+- **Caveat:** the variants reuse each model's `jpeg-crop` LR instead of their own sweep.
 
 ### Task 6: CLIP ViT-L/14 linear probe
 
