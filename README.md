@@ -235,16 +235,17 @@ Two steps, so the slow part (feature extraction) runs once:
 | `scripts/pace/` | PACE-ICE (SLURM) scripts: training array (`lr_sweep.sbatch`, takes `CONFIG_DIR`) and eval array (`eval.sbatch`) |
 | `scripts/make_subset.py`, `scripts/sample_zip.py` | Build the balanced GenImage subset and its manifests (see `docs/DATA.md`) |
 | `configs/` | `lr_sweep/` (midterm sweep + ablation), `lr_edges/` (Task 2 grid), `final/` (Task 1 seeds). `smoke/` is generated locally (see Setup) |
-| `runs/` | Midterm runs (seed 0, M5) |
+| `runs/` | Midterm runs (seed 0, M5); superseded by `runs_final/` |
 | `runs_pace/` | Task 2 LR sweep re-run on PACE |
-| `runs_final/` | Final runs: 3 models × 3 seeds, the ablation variants, the CLIP probe |
-| `results/` | `final_tables.md`, `h1_ci.md`, `clip_probe.md`, `gradcam.md`, midterm write-ups, `figures/` |
+| `runs_final/` | Final runs: 3 models × 3 seeds, the ablation variants, the CLIP probe. One folder per run, named `{protocol}_{model}_{init}_{prep}_lr{lr}_s{seed}` (e.g. `A_deit-s_in1k_jpeg-crop_lr3e-5_s0`), holding `metrics.json` (`test`, `aligned_test`, `robustness`, training `history`) and the exact `config.yaml` |
+| `results/` | `final_tables.md`, `h1_ci.md`, `clip_probe.md`, `gradcam.md`, `figures/`; midterm write-ups (`protocol_a_seed0.md`, `h4_ablation_seed0.md`, superseded) |
 | `docs/DATA.md` | Download GenImage and build the subset |
 | `docs/PLAN.md` | Original midterm plan (out of date; see note at the top) |
 
 **What git tracks:** only `metrics.json` and `config.yaml` from each run folder. Checkpoints (`best.pt`),
 per-image preds, CLIP features (`features/`), W&B files and the dataset are not tracked; they live on shared
-storage.
+storage (ask the run's owner, see [What each task produced](#what-each-task-produced)). Training curves are
+in the team's W&B project `ai-image-detection`.
 
 ## Setup
 
