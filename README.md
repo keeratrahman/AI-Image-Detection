@@ -82,11 +82,11 @@ Clean test AUC (mean ± std over 3 seeds; CLIP is 1 deterministic run):
 | Task | Owner | What | Output |
 |---|---|---|---|
 | 1 | Keerat | Seeds 0–2 for ResNet-50, DeiT-S, ResNet-18 (`jpeg-crop`, in1k init, best LR), trained locally on Apple MPS (ResNet-50 later retrained at LR 1e-4 on PACE, see Task 2) | `runs_final/A_{resnet50,deit-s,resnet18}_*_s{0,1,2}/` |
-| 2 | Ahmed M / Ahmed H | LR grid extended at the edges (1e-3 for ResNets, 1e-5 for DeiT-S), re-run on PACE. ResNet-50 moved to LR 1e-4 and its seeds were retrained | `bestruns.txt`, `runs_pace/` |
+| 2 |Ahmed H | LR grid extended at the edges (1e-3 for ResNets, 1e-5 for DeiT-S), re-run on PACE. ResNet-50 moved to LR 1e-4 and its seeds were retrained | `bestruns.txt`, `runs_pace/` |
 | 3a | Keerat | `eval.py --save-preds`: per-image logits for every test condition | `<run>/preds/<condition>/<generator>.npz` |
 | 3b | Keerat | `scripts/bootstrap_ci.py`: paired bootstrap CI for the H1 gap | `results/h1_ci.md` |
 | 4 | Nhi | `eval.py --aligned-test`: format-matched test (non-JPEG fakes re-encoded at q96) | `aligned_test` block in `metrics.json` |
-| 5 | Ahmed M / Ahmed H | Preprocessing-ablation runs (`raw-resize`, `raw-crop`, `jpeg-resize`) for ResNet-50 at LR 1e-4 (seeds 0–2) and DeiT-S at LR 3e-5 (seeds 1–2) | `runs_final/A_resnet50_in1k_{raw-resize,raw-crop,jpeg-resize}_lr1e-4_s{0,1,2}/`, `runs_final/A_deit-s_in1k_{raw-resize,raw-crop,jpeg-resize}_lr3e-5_s{1,2}/` |
+| 5 | Ahmed H | Preprocessing-ablation runs (`raw-resize`, `raw-crop`, `jpeg-resize`) for ResNet-50 at LR 1e-4 (seeds 0–2) and DeiT-S at LR 3e-5 (seeds 1–2) | `runs_final/A_resnet50_in1k_{raw-resize,raw-crop,jpeg-resize}_lr1e-4_s{0,1,2}/`, `runs_final/A_deit-s_in1k_{raw-resize,raw-crop,jpeg-resize}_lr3e-5_s{1,2}/` |
 | 6 | Keerat (took over from Ahmed A) | CLIP ViT-L/14 linear probe: frozen features, logistic regression, same evaluation as every run | `runs_final/A_clip-l14-probe_jpeg-crop_s0/`, `results/clip_probe.md` |
 | 7a | Nhi | Mean FFT spectra of noise residuals, real vs. fake, per generator | `results/figures/fft_spectra*.png` |
 | 7b | Keerat (took over from Ahmed A) | Grad-CAM maps for ResNet-50 and DeiT-S on chosen test images | `results/figures/gradcam.png`, `results/gradcam.md` |
