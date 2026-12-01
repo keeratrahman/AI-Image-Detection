@@ -247,7 +247,7 @@ Two steps, so the slow part (feature extraction) runs once:
 | `runs/` | Midterm runs (seed 0, M5); superseded by `runs_final/` |
 | `runs_pace/` | Task 2 LR sweep re-run on PACE |
 | `runs_final/` | Final runs: 3 models × 3 seeds, the ablation variants, the CLIP probe. One folder per run, named `{protocol}_{model}_{init}_{prep}_lr{lr}_s{seed}` (e.g. `A_deit-s_in1k_jpeg-crop_lr3e-5_s0`), holding `metrics.json` (`test`, `aligned_test`, `robustness`, training `history`) and the exact `config.yaml` |
-| `results/` | `final_tables.md`, `h1_ci.md`, `clip_probe.md`, `gradcam.md`, `figures/`; midterm write-ups (`protocol_a_seed0.md`, `h4_ablation_seed0.md`, superseded) |
+| `results/` | `final_tables.md`, `h1_ci.md` (clean test), `h1_ci_aligned.md` (aligned test), `clip_probe.md`, `gradcam.md`, `figures/`; midterm write-ups (`protocol_a_seed0.md`, `h4_ablation_seed0.md`, superseded) |
 | `docs/DATA.md` | Download GenImage and build the subset |
 | `docs/PLAN.md` | Original midterm plan (out of date; see note at the top) |
 

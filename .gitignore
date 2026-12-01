@@ -25,5 +25,6 @@ genimage_subset/
 *.tar
 logs/
 results/figures/*.npz
+checkpoints
 updated_data/
 features/
